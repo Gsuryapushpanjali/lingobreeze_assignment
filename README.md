@@ -1,16 +1,29 @@
-# lingobreeze
+# LingoBreeze — Flutter Internship Assignment
 
-A new Flutter project.
+Two-screen Flutter experience that recreates the onboarding flow shown in the reference video: an animated hero carousel followed by a language selection screen.
 
-## Getting Started
+## How to Run
+1. Install Flutter (tested on 3.10+).
+2. From the project root run:
+   - `flutter pub get`
+   - `flutter run`
+3. Assets: mascot emoji is rendered inline; only built-in assets are required (`assets/images/AI.jpg` is unused but kept for completeness).
 
-This project is a starting point for a Flutter application.
+## What’s Included
+- **Onboarding carousel** with three hero cards, floating mascot, pulsing CTA, wave-shaped footer, skip control, and a closing “Journey Awaits” modal that leads to the next screen.
+- **Language selection screen** with animated chat bubble hint, hero carry-over via `Hero`, selectable chips, and a gated Continue button.
+- **Styling** driven by Google Fonts (Poppins) and smooth micro-interactions for transitions.
 
-A few resources to get you started if this is your first Flutter project:
+## Animations & Effects
+- `PageView` + `SmoothPageIndicator` for slide transitions.
+- Floating hero bobbing via `AnimationController`.
+- Pulsing CTA scale loop.
+- Animated wave footer color swap per slide.
+- Modal card entrance with `ScaleTransition` + `FadeTransition`.
+- Hero handoff to the language screen.
+- Language chips animate selection with color/shine; chat bubble gently bobs.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Notes / Improvements
+- Hook the Continue action to onboarding completion logic or backend onboarding state.
+- Replace emoji mascots with final illustrated assets/Lottie when available.
+- Extend localization to honor the selected language immediately.
