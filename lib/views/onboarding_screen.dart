@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+import '../models/onboardCardmodel.dart';
 import 'language_screen.dart';
 import '../widgets/wave_clipper.dart';
 
@@ -23,8 +24,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   int _currentPage = 0;
   bool _showJourneyCard = false;
 
-  final List<_OnboardCard> _pages = [
-    _OnboardCard(
+  final List<OnboardCard> _pages = [
+    OnboardCard(
       title: 'AHOY!',
       subtitle: 'Welcome aboard!',
       description:
@@ -34,7 +35,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       secondary: const Color(0xFF0D2B50),
       emoji: '🐸',
     ),
-    _OnboardCard(
+    OnboardCard(
       title: 'FOCUS!',
       subtitle: 'Your Mind!',
       description:
@@ -44,7 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       secondary: const Color(0xFF0D2B50),
       emoji: '🧘',
     ),
-    _OnboardCard(
+    OnboardCard(
       title: 'PREPARE!',
       subtitle: 'For the Quest!',
       description:
@@ -259,7 +260,7 @@ class _OnboardSlide extends StatelessWidget {
     required this.floatAnimation,
   });
 
-  final _OnboardCard data;
+  final OnboardCard data;
   final Animation<double> floatAnimation;
 
   @override
@@ -497,23 +498,4 @@ class _JourneyOverlay extends StatelessWidget {
   }
 }
 
-class _OnboardCard {
-  const _OnboardCard({
-    required this.title,
-    required this.subtitle,
-    required this.description,
-    required this.footerLabel,
-    required this.accent,
-    required this.secondary,
-    required this.emoji,
-  });
-
-  final String title;
-  final String subtitle;
-  final String description;
-  final String footerLabel;
-  final Color accent;
-  final Color secondary;
-  final String emoji;
-}
 
